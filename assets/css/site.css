@@ -273,6 +273,7 @@ span.ll{cursor:default}
 
 /* cite */
 .bib{position:relative}
+.bib+.bib{margin-top:14px}
 .bib pre{margin:0;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px;overflow-x:auto;font:12.5px/1.6 var(--mono);color:var(--ink-2)}
 .bib .btn{position:absolute;top:10px;right:10px;padding:4px 10px;font-size:12px}
 footer{padding-block:28px 48px;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}

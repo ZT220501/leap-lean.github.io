@@ -18,11 +18,13 @@ function drawThumbs() {
 }
 addEventListener("resize", () => { clearTimeout(drawThumbs.t); drawThumbs.t = setTimeout(drawThumbs, 200); });
 /* ---------- copy bibtex ---------- */
-$("#copyBib").addEventListener("click", async () => {
-  const b = $("#copyBib");
-  try { await navigator.clipboard.writeText($("#bibtex").textContent); b.textContent = "Copied"; }
-  catch (e) { const r = document.createRange(); r.selectNodeContents($("#bibtex")); const s = getSelection(); s.removeAllRanges(); s.addRange(r); b.textContent = "Selected"; }
-  setTimeout(() => b.textContent = "Copy", 1600);
+document.querySelectorAll(".bib").forEach(box => {
+  const b = box.querySelector(".btn"), pre = box.querySelector("pre");
+  b.addEventListener("click", async () => {
+    try { await navigator.clipboard.writeText(pre.textContent); b.textContent = "Copied"; }
+    catch (e) { const r = document.createRange(); r.selectNodeContents(pre); const s = getSelection(); s.removeAllRanges(); s.addRange(r); b.textContent = "Selected"; }
+    setTimeout(() => b.textContent = "Copy", 1600);
+  });
 });
 
 
